@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Software Engineer Portfolio - Anthonio Splane</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;700&family=Montserrat:wght@700&display=swap" rel-stylesheet>
+    <style>
+        /* --- Software Engineer Design: High-Tech, Dark, Neon Accent --- */
+        :root {
+            --se-dark: #1F2833; /* Dark Gray/Blue */
+            --se-primary: #00ADB5; /* Neon Cyan */
+            --se-secondary: #C5C6C7; /* Light Gray Text */
+            --se-background: #0B0F13; /* Blackish Background */
+            --se-accent: #66FCF1; /* Brighter Neon */
+        }
+
+        body {
+            font-family: 'Fira Code', monospace;
+            line-height: 1.6;
+            color: var(--se-secondary);
+            background: var(--se-background);
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth;
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--se-primary);
+            transition: color 0.3s;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* --- Header/Hero Section --- */
+        .se-header {
+            padding: 60px 0;
+            background: var(--se-dark);
+            border-bottom: 5px solid var(--se-primary);
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+
+        /* Top Left Rectangular Image */
+        .profile-img-container {
+            width: 250px;
+            height: 300px;
+            overflow: hidden;
+            flex-shrink: 0;
+            margin-right: 40px;
+            position: absolute;
+            left: 0;
+            top: 0;
+            z-index: 10;
+        }
+        .profile-img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(10%) contrast(1.1);
+        }
+
+        .se-content {
+            padding-left: 300px; /* Offset for the image */
+        }
+
+        #dynamicGreeting {
+            font-size: 1.1em;
+            color: var(--se-accent);
+            margin-bottom: 5px;
+        }
+
+        .se-header h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 3.5em;
+            color: white;
+            margin-bottom: 5px;
+            line-height: 1.1;
+            text-shadow: 0 0 10px rgba(0, 173, 181, 0.5);
+        }
+        .se-header h2 {
+            font-size: 1.4em;
+            color: var(--se-primary);
+            margin-bottom: 20px;
+        }
+
+        /* --- Main Sections --- */
+        .se-section {
+            padding: 70px 0;
+            text-align: center;
+        }
+
+        .se-section h3 {
+            font-size: 2em;
+            color: var(--se-accent);
+            margin-bottom: 30px;
+            text-transform: uppercase;
+        }
+
+        .se-skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 25px;
+            margin-top: 50px;
+        }
+        .se-skill-card {
+            background: var(--se-dark);
+            padding: 20px;
+            border-left: 3px solid var(--se-primary);
+            text-align: left;
+        }
+        .se-skill-card h4 {
+            color: var(--se-accent);
+            margin-bottom: 5px;
+        }
+
+        /* Project Specific Styles */
+        .se-project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+            text-align: left;
+        }
+        .se-project-card {
+            background: var(--se-dark);
+            border-radius: 4px;
+            box-shadow: 0 0 10px rgba(0, 173, 181, 0.2);
+            overflow: hidden;
+        }
+        .se-project-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-bottom: 2px solid var(--se-primary);
+        }
+        .se-project-card-content {
+            padding: 20px;
+        }
+        .se-project-card-content h4 {
+            color: var(--se-accent);
+            font-size: 1.4em;
+            margin-bottom: 10px;
+        }
+        .se-project-card-content p {
+            font-size: 0.9em;
+            margin-bottom: 15px;
+        }
+        .se-project-card-content a {
+            color: var(--se-accent);
+            font-weight: 700;
+        }
+
+        /* --- Call to Action (CTA) --- */
+        .se-cta-section {
+            background: var(--se-dark);
+            padding: 80px 0;
+            text-align: center;
+            border-top: 5px solid var(--se-primary);
+        }
+        .se-cta-section h3 {
+            font-size: 2.5em;
+            color: var(--se-accent);
+            margin-bottom: 20px;
+        }
+        .se-cta-btn {
+            display: inline-block;
+            background: var(--se-primary);
+            color: var(--se-dark);
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.2em;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            box-shadow: 0 0 15px var(--se-primary);
+            transition: all 0.3s ease;
+        }
+        .se-cta-btn:hover {
+            background: white;
+            transform: scale(1.05);
+            box-shadow: 0 0 20px white;
+        }
+
+        /* --- Responsiveness --- */
+        @media (max-width: 900px) {
+            .se-header {
+                flex-direction: column;
+                padding: 300px 20px 60px; /* Push content down */
+            }
+            .profile-img-container {
+                width: 100%;
+                height: 250px;
+                position: absolute;
+                top: 0;
+                left: 0;
+            }
+            .se-content {
+                padding-left: 0;
+                text-align: center;
+            }
+            .se-project-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header id="about" class="se-header">
+        <div class="profile-img-container">
+            <img src="https://techorbitjobs.com/wp-content/uploads/2025/10/testimonial-4.webp" alt="Anthonio Splane Profile Picture">
+        </div>
+        <div class="container se-content">
+            <div id="dynamicGreeting"></div>
+            <h1>I'M ANTHONIO SPLANE</h1>
+            <h2>// FULL-STACK SOFTWARE ENGINEER //</h2>
+            <p>I build scalable, high-performance applications from concept to production, specializing in resilient backend architecture and modern frontend frameworks.</p>
+        </div>
+    </header>
+
+    <section id="skills" class="se-section">
+        <div class="container">
+            <h3>TECH STACK</h3>
+            <div class="se-skills-grid">
+                <div class="se-skill-card"><h4>Languages</h4><p>Python, JavaScript, Go, SQL</p></div>
+                <div class="se-skill-card"><h4>Backend</h4><p>Node.js, Django, FastAPI, Microservices</p></div>
+                <div class="se-skill-card"><h4>Frontend</h4><p>React, Vue.js, Tailwind CSS</p></div>
+                <div class="se-skill-card"><h4>Cloud/DevOps</h4><p>AWS, Docker, Kubernetes, CI/CD</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="se-section">
+        <div class="container">
+            <h3>FEATURED PROJECTS</h3>
+            <div class="se-project-grid">
+                
+                <div class="se-project-card">
+                    <img src="project1.png" alt="E-commerce API Gateway Screenshot">
+                    <div class="se-project-card-content">
+                        <h4>E-commerce API Gateway</h4>
+                        <p>Designed a scalable GraphQL API gateway handling 10k RPS, reducing latency by 30%.</p>
+                        <a href="[Link to GitHub]">View Code</a>
+                    </div>
+                </div>
+                
+                <div class="se-project-card">
+                    <img src="project2.png" alt="Real-time Chat Application Screenshot">
+                    <div class="se-project-card-content">
+                        <h4>Real-time Chat Application</h4>
+                        <p>Built a real-time chat service using WebSockets and Redis caching for high availability.</p>
+                        <a href="[Link to Demo]">View Demo</a>
+                    </div>
+                </div>
+
+                <div class="se-project-card">
+                    <img src="project3.png" alt="Serverless ETL Pipeline Diagram">
+                    <div class="se-project-card-content">
+                        <h4>Serverless ETL Pipeline</h4>
+                        <p>Automated a daily ETL job using AWS Lambda and S3, cutting processing costs by 50%.</p>
+                        <a href="[Link to Architecture Diagram]">View Architecture</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="se-cta-section">
+        <div class="container">
+            <h3>READY TO BUILD THE FUTURE?</h3>
+            <a href="[Link to Contact/Booking]" class="se-cta-btn">HIRE ANTHONIO NOW</a>
+        </div>
+    </section>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const greetingElement = document.getElementById('dynamicGreeting');
+            const date = new Date();
+            const hour = date.getHours();
+            let greeting;
+
+            if (hour < 12) {
+                greeting = 'Good morning!';
+            } else if (hour < 18) {
+                greeting = 'Good afternoon!';
+            } else {
+                greeting = 'Good evening!';
+            }
+
+            if (greetingElement) {
+                greetingElement.textContent = greeting + ' Welcome to my portfolio,';
+            }
+        });
+    </script>
+</body>
+</html>
